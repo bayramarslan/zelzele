@@ -47,19 +47,24 @@ export class Item {
   public readonly magnitudeFloor: string;
   public readonly dateTimeObj: DateTime;
   public readonly dayKey: string;
+  public readonly sourceDate: string;
 
-  constructor({
-    date,
-    depth,
-    id,
-    latitude,
-    location,
-    province,
-    district,
-    longitude,
-    magnitude,
-    type
-  }: ItemProps) {
+  constructor(
+    {
+      date,
+      depth,
+      id,
+      latitude,
+      location,
+      province,
+      district,
+      longitude,
+      magnitude,
+      type
+    }: ItemProps,
+    sourceDate = date
+  ) {
+    this.sourceDate = sourceDate;
     this.date = date;
     this.depth = depth;
     this.id = id;
