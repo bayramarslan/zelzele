@@ -1,13 +1,14 @@
 "use client";
 
 import { DateTime } from "luxon";
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 
 import Day from "@/components/day";
 import Filter from "@/components/filter";
 import Row from "@/components/row";
 import RowSkeleton from "@/components/row-skeleton";
 import { createItems, groupByDay } from "@/lib/items";
+import type { Item } from "@/lib/types";
 import store from "@/stores/list";
 
 const MAX_SKELETON_ROWS = 10;
@@ -17,11 +18,17 @@ export default function List() {
   const setFilter = store(state => state.setFilter);
   const filter = store(state => state.filter);
   const loading = store(state => state.loading);
-  const refreshCount = store(state => state.refreshCount);
   const data = store(state => state.data.data);
+  const itemCache = useRef<ReadonlyMap<number, Item>>(new Map());
 
-  // Veri veya filtre değişmedikçe yeniden hesaplanmaz.
-  const items = useMemo(() => createItems(data), [data]);
+  // Değişmemiş kayıtların nesne kimliğini korur. Bu, yenilemelerde memo'lanmış
+  // satırların render edilmesini önler.
+  const items = useMemo(() => {
+    const nextItems = createItems(data, itemCache.current);
+    itemCache.current = new Map(nextItems.map(item => [item.id, item]));
+
+    return nextItems;
+  }, [data]);
   const grouped = useMemo(() => groupByDay(items, filter), [items, filter]);
 
   const visibleRowCount = useMemo(
@@ -56,10 +63,11 @@ export default function List() {
   }, [filter]);
 
   const hasData = Object.keys(grouped).length > 0;
+  const isInitialLoading = loading && data.length === 0;
 
   return (
     <div className="pb-40">
-      {loading ? (
+      {isInitialLoading ? (
         <div className="max-h-[calc(100vh-10rem)] overflow-hidden">
           <Day date={DateTime.now().toISO()} />
           {Array.from({ length: skeletonCount }, (_, index) => (
@@ -71,7 +79,7 @@ export default function List() {
           <div key={key}>
             {rows.length > 0 && <Day date={key} animate />}
             {rows.map(row => (
-              <Row key={`${refreshCount}-${row.id}`} item={row} />
+              <Row key={row.id} item={row} />
             ))}
           </div>
         ))
