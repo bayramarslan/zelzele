@@ -30,20 +30,6 @@ export default function List() {
     [grouped]
   );
 
-  // Günler arasında kesintisiz bir sıra numarası tutulur; animasyon gecikmesi
-  // listedeki ilk satırdan son satıra doğru artar.
-  const rowOffsets = useMemo(() => {
-    const offsets: Record<string, number> = {};
-    let offset = 0;
-
-    for (const [date, rows] of Object.entries(grouped)) {
-      offsets[date] = offset;
-      offset += rows.length;
-    }
-
-    return offsets;
-  }, [grouped]);
-
   // İlk yüklemede varsayılan iskeletler gösterilir; yenilemede mevcut satır
   // sayısından fazla iskelet çizilmez.
   const skeletonCount =
@@ -83,15 +69,9 @@ export default function List() {
       ) : hasData ? (
         Object.entries(grouped).map(([key, rows]) => (
           <div key={key}>
-            {rows.length > 0 && (
-              <Day date={key} animate delay={rowOffsets[key] * 140} />
-            )}
-            {rows.map((row, index) => (
-              <Row
-                key={`${refreshCount}-${row.id}`}
-                item={row}
-                index={rowOffsets[key] + index}
-              />
+            {rows.length > 0 && <Day date={key} animate />}
+            {rows.map(row => (
+              <Row key={`${refreshCount}-${row.id}`} item={row} />
             ))}
           </div>
         ))

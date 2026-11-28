@@ -6,10 +6,9 @@ import { cx } from "@/lib/utils";
 interface Props {
   date: string;
   animate?: boolean;
-  delay?: number;
 }
 
-function Day({ date, animate = false, delay = 0 }: Props) {
+function Day({ date, animate = false }: Props) {
   const dateTime = DateTime.fromISO(date, {
     zone: "Europe/Istanbul",
     locale: "tr"
@@ -22,7 +21,6 @@ function Day({ date, animate = false, delay = 0 }: Props) {
           "mx-auto max-w-screen-md",
           animate && "animate-fade-in motion-reduce:animate-none"
         )}
-        style={animate ? { animationDelay: `${delay}ms` } : undefined}
       >
         <h5 className="font-medium uppercase opacity-80">
           {dateTime.toFormat("dd LLLL yyyy")}
