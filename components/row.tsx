@@ -16,10 +16,9 @@ const STYLE_CONTAINER = {
 
 interface Props {
   item: Item;
-  index?: number;
 }
 
-function Row({ item, index = 0 }: Props) {
+function Row({ item }: Props) {
   // Sadece kararlı `setCity` aksiyonuna abone olunur; filtre değiştiğinde
   // tüm satırların yeniden render edilmesi önlenir.
   const setCity = store(state => state.setCity);
@@ -38,7 +37,6 @@ function Row({ item, index = 0 }: Props) {
             "mx-auto flex max-w-screen-md items-baseline gap-4 md:gap-5",
             "animate-fade-in motion-reduce:animate-none"
           )}
-          style={{ animationDelay: `${index * 140}ms` }}
         >
           {/**/}
 
