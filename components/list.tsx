@@ -18,6 +18,7 @@ export default function List() {
   const setFilter = store(state => state.setFilter);
   const filter = store(state => state.filter);
   const loading = store(state => state.loading);
+  const refreshCount = store(state => state.refreshCount);
   const data = store(state => state.data.data);
   const itemCache = useRef<ReadonlyMap<number, Item>>(new Map());
 
@@ -79,7 +80,7 @@ export default function List() {
           <div key={key}>
             {rows.length > 0 && <Day date={key} animate />}
             {rows.map(row => (
-              <Row key={row.id} item={row} />
+              <Row key={`${refreshCount}-${row.id}`} item={row} />
             ))}
           </div>
         ))
