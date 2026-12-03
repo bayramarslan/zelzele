@@ -19,6 +19,7 @@ export default function List() {
   const filter = store(state => state.filter);
   const loading = store(state => state.loading);
   const refreshCount = store(state => state.refreshCount);
+  const error = store(state => state.error);
   const data = store(state => state.data.data);
   const itemCache = useRef<ReadonlyMap<number, Item>>(new Map());
 
@@ -84,6 +85,14 @@ export default function List() {
             ))}
           </div>
         ))
+      ) : error ? (
+        <div className="py-20 text-center">
+          <h4 className="text-lg font-medium">AFAD verisi alınamadı</h4>
+          <p className="opacity-60">
+            Deprem verileri şu anda alınamıyor. Lütfen biraz sonra tekrar
+            deneyin.
+          </p>
+        </div>
       ) : (
         <div className="py-20 text-center">
           <h4 className="text-lg font-medium">Çok şükür</h4>
