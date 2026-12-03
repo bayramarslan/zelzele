@@ -3,7 +3,8 @@ import type { NextApiRequest, NextApiResponse } from "next";
 
 import type { ItemProps } from "@/lib/types";
 
-const AFAD_URL = "https://deprem.afad.gov.tr/apiv2/event/filter";
+const AFAD_URL =
+  "https://servisnet.afad.gov.tr/apigateway/deprem/apiv2/event/filter";
 const MAX_ITEMS = 100;
 const REQUEST_TIMEOUT_MS = 8000;
 
@@ -73,9 +74,16 @@ export default async function handler(
     }
 
     const data = await response.json();
-    const items = Array.isArray(data)
-      ? (data as AfadEvent[]).slice(0, MAX_ITEMS).map(toItem)
-      : [];
+
+    // AFAD beklenen listeyi değil bir hata yanıtı döndürürse bunu boş veri
+    // gibi göstermek yerine istemciye hata olarak ilet.
+    if (!Array.isArray(data)) {
+      return res.status(502).json({
+        error: "AFAD API verileri alınamadı."
+      });
+    }
+
+    const items = (data as AfadEvent[]).slice(0, MAX_ITEMS).map(toItem);
 
     // 60 sn taze veri, sonrasında arka planda yenilenerek 5 dk bayat veri.
     res.setHeader(
