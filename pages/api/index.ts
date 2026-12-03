@@ -19,6 +19,7 @@ interface AfadEvent {
   location?: string;
   province?: string;
   district?: string;
+  neighborhood?: string;
   type?: string;
 }
 
@@ -38,6 +39,7 @@ function toItem(event: AfadEvent): ItemProps {
     location: event.location ?? "",
     province: event.province ?? "",
     district: event.district ?? "",
+    neighborhood: event.neighborhood ?? "",
     type: event.type ?? ""
   };
 }

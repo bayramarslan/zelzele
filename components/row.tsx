@@ -10,8 +10,8 @@ const STYLE_CONTAINER = {
   "3": "from-zinc-100 bg-gradient-to-l text-zinc-900 dark:from-zinc-800/80 dark:text-zinc-100", // 3-3,9
   "4": "from-yellow-100 bg-gradient-to-l text-yellow-900 dark:from-yellow-900/60 dark:text-yellow-100", // 4-4,9
   "5": "from-orange-100 bg-gradient-to-l text-orange-900 dark:from-orange-900/70 dark:text-orange-100", // 5-5,9
-  "6": "from-red-100 bg-gradient-to-l text-red-900 dark:from-red-900/80 dark:text-red-100", // 6-6,9
-  "7": "from-pink-100 bg-gradient-to-l text-pink-900 dark:from-pink-900/80 dark:text-pink-100" // 7+
+  "6": "from-pink-100 bg-gradient-to-l text-pink-900 dark:from-pink-900/80 dark:text-pink-100", // 6-6,9
+  "7": "from-red-100 bg-gradient-to-l text-red-900 dark:from-red-900/80 dark:text-red-100" // 7+
 } as const;
 
 interface Props {
@@ -23,6 +23,7 @@ function Row({ item }: Props) {
   // tüm satırların yeniden render edilmesi önlenir.
   const setCity = store(state => state.setCity);
   const dateTime = item.dateTimeObj;
+  const relative = dateTime.toRelative();
 
   return (
     <div className="pt-1">
@@ -59,16 +60,22 @@ function Row({ item }: Props) {
               {item.province || item.location}
             </button>
 
-            {/* district */}
-            <h5 className="text-xl opacity-60">{item.district || "-"}</h5>
+            {/* district, neighborhood */}
+            <h5 className="text-xl opacity-60">
+              {[item.district, item.neighborhood].filter(Boolean).join(", ") ||
+                "-"}
+            </h5>
 
             {/* meta */}
-            <div className="flex items-center gap-1 opacity-60 md:mt-0.5">
-              <span>{item.depth} km</span>
+            <div className="flex items-center gap-1.5 opacity-60 md:mt-0.5 md:gap-2">
+              <span>{Math.round(item.depth * 10) / 10} km</span>
               <span className="opacity-40">•</span>
               <time dateTime={item.date}>{dateTime.toFormat("HH:mm")}</time>
               <span className="opacity-40">•</span>
-              <span>{dateTime.toRelative()}</span>
+              <span className="min-[500px]:hidden">
+                {relative?.replace("dakika", "dk")}
+              </span>
+              <span className="hidden min-[500px]:inline">{relative}</span>
             </div>
           </div>
         </div>

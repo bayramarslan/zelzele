@@ -37,6 +37,7 @@ function hasSameData(item: Item, row: ItemProps): boolean {
     item.location === row.location &&
     item.province === row.province &&
     item.district === row.district &&
+    item.neighborhood === row.neighborhood &&
     item.type === row.type
   );
 }

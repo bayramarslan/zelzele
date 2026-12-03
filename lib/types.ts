@@ -20,6 +20,7 @@ export interface ItemProps {
   location: string;
   province: string;
   district: string;
+  neighborhood: string;
   longitude: number;
   magnitude: number;
   type: string;
@@ -38,6 +39,7 @@ export class Item {
   public location: string;
   public province: string;
   public district: string;
+  public neighborhood: string;
   public longitude: number;
   public magnitude: number;
   public type: string;
@@ -58,6 +60,7 @@ export class Item {
       location,
       province,
       district,
+      neighborhood,
       longitude,
       magnitude,
       type
@@ -72,6 +75,7 @@ export class Item {
     this.location = location;
     this.province = province;
     this.district = district;
+    this.neighborhood = neighborhood;
     this.longitude = longitude;
     this.magnitude = magnitude;
     this.type = type;
